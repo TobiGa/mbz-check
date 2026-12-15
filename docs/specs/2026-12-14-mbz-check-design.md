@@ -45,22 +45,24 @@ platform-side check during restore, distribution of the tool to teachers.
 
 ## Location
 
-Own repository `mbz-check` (local: `~/mbz-check`, GitLab remote to be added).
+Own repository `mbz-check` (local: `~/mbz-check`, remote https://github.com/TobiGa/mbz-check).
 
 ```text
 mbz-check/
-  README.md                 German: what it is, how teachers use prompt and Skill
-  validate_mbz.py           entry point
+  README.md                 German: what it is, how teachers use prompt, Skill and validator
+  validate_mbz.py           entry point of the validator
   mbzcheck/                 validator package incl. rules.py
-  export_whitelist.php
-  whitelist.json            generated
-  template.mbz
-  build.py
-  dist/prompt_kurz.md       generated
-  dist/mbz-check-skill.zip  generated
-  skill/SKILL.md            rules section generated
-  tests/                    pytest + synthetic fixtures
-  docs/specs/               this spec
+  pack_mbz.py               packs a course folder as .mbz
+  build.py                  renders prompt_kurz.md and mbz-check-skill.zip
+  prompt/prompt_kurz.template.md
+  skill/SKILL.template.md
+  prompt_kurz.md            generated, committed for download
+  mbz-check-skill.zip       generated, committed for download
+  whitelist.json            generated (moodle/refresh.sh)
+  template.mbz              generated (moodle/refresh.sh)
+  moodle/                   export_whitelist.php, build_template.php, check_restore.php, refresh.sh
+  tests/                    pytest, synthetic course builder, template-based regression tests
+  docs/specs/  docs/plans/
 ```
 
 ## Components
@@ -68,11 +70,15 @@ mbz-check/
 | Component | Purpose |
 |---|---|
 | `mbzcheck/rules.py` | Single source of truth for all rules: ID, severity, group, German title and fix hint. Has a version number. A Python module instead of YAML, because the validator must run with the standard library only. |
-| `export_whitelist.php` | Moodle CLI script, run in dev_502. Writes `whitelist.json`: installed modules, blocks, course formats, question types, assign submission/feedback subplugins, availability conditions (each with plugin version from dev_502 and enabled state), badge criteria types; plus platform release and generation date. With `--preset=mbsconfig/tool_easyconfig/config/config.xml` the enabled states and the badge/competency settings are taken from the production admin preset, because dev differs from production. |
+| `moodle/export_whitelist.php` | Moodle CLI script, run in dev_502. Writes `whitelist.json`: installed modules, blocks, course formats, question types, assign submission/feedback subplugins, availability conditions (each with plugin version from dev_502 and enabled state), badge criteria types; plus platform release and generation date. With `--preset=mbsconfig/tool_easyconfig/config/config.xml` the enabled states and the badge/competency settings are taken from the production admin preset, because dev differs from production. |
 | `validate_mbz.py` | Python standard library only (runs in the claude.ai sandbox and locally). Reads `.mbz` (tar.gz or zip), checks all rules, prints a German report (rule ID, affected activity/question/badge, fix hint) or `--json`. Prints rules version, whitelist version and platform release. |
 | `template.mbz` | Clean example course exported from dev_502 without user data. Contains one instance of every non-core module type on mebis (e.g. `board`, `learningmap`, `unilabel`, `mootimeter`, `aichat`, `kanban`, …), an assignment with online text submission and correctly configured AI Feedback, a quiz with a Cloze question incl. a numerical gap, and a badge with an activity-completion criterion. |
-| `build.py` | Generates `dist/prompt_kurz.md` and the rules section of `skill/SKILL.md` from `mbzcheck/rules.py`; extracts compact XML skeletons of the non-core plugins from `template.mbz`; packages `skill/` as `dist/mbz-check-skill.zip` for upload to Claude. |
-| `skill/` | `SKILL.md`, `validate_mbz.py`, `whitelist.json`, `template.mbz`, full plugin skeletons. |
+| `moodle/build_template.php` | Builds the template course with the data generators on dev_502 (hvp uses the installed `H5P.Blanks` library), backs it up without user data and deletes the course. |
+| `moodle/check_restore.php` | Restores a .mbz on dev_502 and checks activity count, AI Feedback config, Cloze grading, badge criterion and badge status; deletes the course afterwards. |
+| `moodle/refresh.sh` | Runs the three Moodle scripts in a docker_mbsmoodle_dev environment and writes `whitelist.json` and `template.mbz`. |
+| `pack_mbz.py` | Packs an unpacked course folder as .mbz (relative paths, no `./` prefix); part of the Skill. |
+| `build.py` | Renders `prompt_kurz.md` and `mbz-check-skill.zip` from `prompt/prompt_kurz.template.md`, `skill/SKILL.template.md`, `mbzcheck/rules.py`, `whitelist.json` and `template.mbz` (incl. compact XML skeletons of the non-core modules). Both outputs are committed for download; a test fails when they are outdated. Internal plugins (`qbank`, `missingtype`) are not listed. |
+| `skill/` | `SKILL.template.md`. The zip contains the folder `mbz-check/` with `SKILL.md`, `validate_mbz.py`, `mbzcheck/`, `pack_mbz.py`, `whitelist.json` and `template.mbz`. No separate full plugin skeletons: Claude unpacks `template.mbz`. |
 
 ## Rules (v1)
 
@@ -164,7 +170,7 @@ awarded. `restore_badges_structure_step::process_parameter()` maps modules via
 | BDG-03 | W | Backup contains badges: they are inactive after restore and must be activated by the teacher. |
 | BDG-04 | W | Badge criterion type is not supported for course badges on mebis (from `whitelist.json`). |
 
-## Short prompt (`dist/prompt_kurz.md`)
+## Short prompt (`prompt_kurz.md`)
 
 German, generated by `build.py`, usable in any AI chatbot:
 
@@ -181,11 +187,11 @@ German, generated by `build.py`, usable in any AI chatbot:
    fix."
 5. Note that the prompt is only a checklist; the Skill gives the reliable check.
 
-## Skill workflow (`skill/SKILL.md`)
+## Skill workflow (`skill/SKILL.template.md`)
 
 - Triggers: MBZ, Moodle/mebis course, create or check a course backup.
 - Answers in German, addressed to teachers.
-- **Create:** copy the template → edit the XML (using the full plugin skeletons) → run
+- **Create:** copy the template → edit the XML (using the activity folders of the template as models) → run
   `validate_mbz.py` → fix errors (max. 3 rounds) → return the MBZ and a short report.
 - **Check:** run `validate_mbz.py` → explain findings in plain German → offer a corrected MBZ
   for automatically fixable errors (e.g. QB-01); otherwise explain the manual fix in Moodle
