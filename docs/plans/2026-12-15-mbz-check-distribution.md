@@ -929,6 +929,8 @@ Expected: `prompt_kurz.md geschrieben.`, `mbz-check-skill.zip geschrieben.`, the
 
 Review `prompt_kurz.md` by reading it completely: German throughout, every rule with its fix, `h5pactivity` and `bigbluebuttonbn` absent from the activity list, 17 skeleton lines, length roughly 15–20 KB. Fix wording in the templates or in `mbzcheck/rules.py` (then rerun `python3 build.py`) – never edit the generated file.
 
+> Implementation note: the review found the internal plugins `qbank` (question bank storage module) and `missingtype` (placeholder for broken questions) in the lists. `build.py` hides them via `INTERNAL`; the test checks this.
+
 - [ ] **Step 7: Run tests to verify they pass**
 
 Run: `.venv/bin/pytest -q`
