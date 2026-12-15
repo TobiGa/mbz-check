@@ -1,0 +1,38 @@
+{
+  "generated": "2026-12-15T10:00:00+00:00",
+  "release": "5.2.6 (Build: 20261207)",
+  "backup_version": 2026042000,
+  "course_badges_enabled": true,
+  "course_badge_criteria": [0, 1, 2, 4, 7, 9],
+  "plugins": {
+    "mod": {
+      "assign": {"version": 2026042000, "enabled": true, "standard": true},
+      "quiz": {"version": 2026042000, "enabled": true, "standard": true},
+      "page": {"version": 2026042000, "enabled": true, "standard": true},
+      "label": {"version": 2026042000, "enabled": true, "standard": true}
+    },
+    "block": {"html": {"version": 2026042000, "enabled": true, "standard": true}},
+    "format": {"topics": {"version": 2026042000, "enabled": true, "standard": true}},
+    "qtype": {
+      "numerical": {"version": 2026042000, "enabled": true, "standard": true},
+      "multichoice": {"version": 2026042000, "enabled": true, "standard": true},
+      "multianswer": {"version": 2026042000, "enabled": true, "standard": true},
+      "shortanswer": {"version": 2026042000, "enabled": true, "standard": true}
+    },
+    "assignsubmission": {
+      "onlinetext": {"version": 2026042000, "enabled": true, "standard": true},
+      "file": {"version": 2026042000, "enabled": true, "standard": true}
+    },
+    "assignfeedback": {
+      "aif": {"version": 2026042000, "enabled": true, "standard": false},
+      "comments": {"version": 2026042000, "enabled": true, "standard": true}
+    },
+    "availability": {
+      "completion": {"version": 2026042000, "enabled": true, "standard": true},
+      "date": {"version": 2026042000, "enabled": true, "standard": true},
+      "grade": {"version": 2026042000, "enabled": true, "standard": true},
+      "group": {"version": 2026042000, "enabled": true, "standard": true},
+      "grouping": {"version": 2026042000, "enabled": true, "standard": true}
+    }
+  }
+}

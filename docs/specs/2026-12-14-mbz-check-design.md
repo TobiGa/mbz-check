@@ -50,8 +50,8 @@ Own repository `mbz-check` (local: `~/mbz-check`, GitLab remote to be added).
 ```text
 mbz-check/
   README.md                 German: what it is, how teachers use prompt and Skill
-  rules.yml
-  validate_mbz.py
+  validate_mbz.py           entry point
+  mbzcheck/                 validator package incl. rules.py
   export_whitelist.php
   whitelist.json            generated
   template.mbz
@@ -67,11 +67,11 @@ mbz-check/
 
 | Component | Purpose |
 |---|---|
-| `rules.yml` | Single source of truth for all rules: ID, severity (`error`/`warning`), German description and fix hint for teachers. Has a version number. |
+| `mbzcheck/rules.py` | Single source of truth for all rules: ID, severity, group, German title and fix hint. Has a version number. A Python module instead of YAML, because the validator must run with the standard library only. |
 | `export_whitelist.php` | Moodle CLI script, run in dev_502. Writes `whitelist.json`: installed and enabled modules, blocks, course formats, question types, assign submission/feedback subplugins, availability conditions, badge criteria types, each with plugin version; plus platform release and generation date. |
 | `validate_mbz.py` | Python standard library only (runs in the claude.ai sandbox and locally). Reads `.mbz` (tar.gz or zip), checks all rules, prints a German report (rule ID, affected activity/question/badge, fix hint) or `--json`. Prints rules version, whitelist version and platform release. |
 | `template.mbz` | Clean example course exported from dev_502 without user data. Contains one instance of every non-core module type on mebis (e.g. `board`, `learningmap`, `unilabel`, `mootimeter`, `aichat`, `kanban`, …), an assignment with online text submission and correctly configured AI Feedback, a quiz with a Cloze question incl. a numerical gap, and a badge with an activity-completion criterion. |
-| `build.py` | Generates `dist/prompt_kurz.md` and the rules section of `skill/SKILL.md` from `rules.yml`; extracts compact XML skeletons of the non-core plugins from `template.mbz`; packages `skill/` as `dist/mbz-check-skill.zip` for upload to Claude. |
+| `build.py` | Generates `dist/prompt_kurz.md` and the rules section of `skill/SKILL.md` from `mbzcheck/rules.py`; extracts compact XML skeletons of the non-core plugins from `template.mbz`; packages `skill/` as `dist/mbz-check-skill.zip` for upload to Claude. |
 | `skill/` | `SKILL.md`, `validate_mbz.py`, `whitelist.json`, `template.mbz`, full plugin skeletons. |
 
 ## Rules (v1)
@@ -84,11 +84,12 @@ E = error (breaks something), W = warning (works, but often not intended).
 |---|---|---|
 | STR-01 | E | Archive is tar.gz or zip; `moodle_backup.xml` is in the archive root, not in a subfolder. |
 | STR-02 | E | All XML files are well-formed UTF-8. |
-| STR-03 | E | `moodle_backup.xml`: `format=moodle2`, `type=course`. W if `backup_version` > `2026042000` (newer than production; restore only warns). |
+| STR-03 | E | `moodle_backup.xml`: `format=moodle2`, `type=course`. |
 | STR-04 | E | Contents list in `moodle_backup.xml` and folders match in both directions; each activity folder has `module.xml`, `<modname>.xml`, `grades.xml`, `inforef.xml`, `roles.xml`; each section folder has `section.xml`. |
 | STR-05 | E | IDs consistent: `moduleid`/`sectionid` in `module.xml` match folder name and contents list; each section's `sequence` lists exactly the modules of that section. |
 | STR-06 | E | `files.xml`, `files/<xx>/<contenthash>` and `inforef.xml` file references are consistent. |
 | STR-07 | W | Backup contains users or user data (a new course should not). |
+| STR-08 | W | `backup_version` > `2026042000` (newer than production; restore only warns). |
 
 ### Whitelist (from `whitelist.json`)
 
