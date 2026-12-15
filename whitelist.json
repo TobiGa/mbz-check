@@ -1,0 +1,784 @@
+{
+    "generated": "2026-12-15T10:51:41+01:00",
+    "release": "5.2.6 (Build: 20261207)",
+    "backup_version": 2026042000,
+    "course_badges_enabled": true,
+    "course_badge_criteria": [
+        0,
+        1,
+        2,
+        4,
+        7
+    ],
+    "plugins": {
+        "mod": {
+            "aichat": {
+                "version": 2026050800,
+                "enabled": true,
+                "standard": false
+            },
+            "assign": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "bigbluebuttonbn": {
+                "version": 2026042000,
+                "enabled": false,
+                "standard": true
+            },
+            "board": {
+                "version": 2025070724,
+                "enabled": true,
+                "standard": false
+            },
+            "book": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "checklist": {
+                "version": 2026092500,
+                "enabled": true,
+                "standard": false
+            },
+            "choice": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "data": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "feedback": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "folder": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "forum": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "game": {
+                "version": 2026111901,
+                "enabled": true,
+                "standard": false
+            },
+            "geogebra": {
+                "version": 2026092200,
+                "enabled": true,
+                "standard": false
+            },
+            "glossary": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "h5pactivity": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "hvp": {
+                "version": 2026110201,
+                "enabled": true,
+                "standard": false
+            },
+            "imscp": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "individualfeedback": {
+                "version": 2020070900,
+                "enabled": true,
+                "standard": false
+            },
+            "journal": {
+                "version": 2026102401,
+                "enabled": true,
+                "standard": false
+            },
+            "kanban": {
+                "version": 2026110900,
+                "enabled": true,
+                "standard": false
+            },
+            "label": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "learningmap": {
+                "version": 2026021900,
+                "enabled": true,
+                "standard": false
+            },
+            "lesson": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "lightboxgallery": {
+                "version": 2026112301,
+                "enabled": true,
+                "standard": false
+            },
+            "lti": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "moodleoverflow": {
+                "version": 2026111900,
+                "enabled": true,
+                "standard": false
+            },
+            "mootimeter": {
+                "version": 2026112300,
+                "enabled": true,
+                "standard": false
+            },
+            "mootyper": {
+                "version": 2026100300,
+                "enabled": true,
+                "standard": false
+            },
+            "page": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "qbank": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "quiz": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "ratingallocate": {
+                "version": 2026022500,
+                "enabled": true,
+                "standard": false
+            },
+            "resource": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "scorm": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "subcourse": {
+                "version": 2026021900,
+                "enabled": true,
+                "standard": false
+            },
+            "subsection": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "unilabel": {
+                "version": 2025042502,
+                "enabled": true,
+                "standard": false
+            },
+            "url": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "wiki": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "workshop": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            }
+        },
+        "block": {
+            "accessreview": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "activity_results": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "admin_bookmarks": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "ai_chat": {
+                "version": 2026102300,
+                "enabled": true,
+                "standard": false
+            },
+            "ai_control": {
+                "version": 2025120400,
+                "enabled": true,
+                "standard": false
+            },
+            "availdep": {
+                "version": 2026100802,
+                "enabled": true,
+                "standard": false
+            },
+            "badges": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "blog_menu": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "blog_recent": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "blog_tags": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "calendar_month": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "calendar_upcoming": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "checklist": {
+                "version": 2026092500,
+                "enabled": true,
+                "standard": false
+            },
+            "comments": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "completionstatus": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "course_list": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "course_summary": {
+                "version": 2026042000,
+                "enabled": false,
+                "standard": true
+            },
+            "feedback": {
+                "version": 2026042000,
+                "enabled": false,
+                "standard": true
+            },
+            "floatingbutton": {
+                "version": 2025110600,
+                "enabled": true,
+                "standard": false
+            },
+            "globalsearch": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "glossary_random": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "html": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "lifecyclealert": {
+                "version": 2022090200,
+                "enabled": true,
+                "standard": false
+            },
+            "login": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "lp": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "massaction": {
+                "version": 2026113000,
+                "enabled": true,
+                "standard": false
+            },
+            "mbscoordinators": {
+                "version": 2020080500,
+                "enabled": true,
+                "standard": false
+            },
+            "mbscustomize": {
+                "version": 2025031200,
+                "enabled": true,
+                "standard": false
+            },
+            "mbsmyschools": {
+                "version": 2015060800,
+                "enabled": true,
+                "standard": false
+            },
+            "mbsnewcourse": {
+                "version": 2026041600,
+                "enabled": true,
+                "standard": false
+            },
+            "mbsnews": {
+                "version": 2020072700,
+                "enabled": true,
+                "standard": false
+            },
+            "mbssearch": {
+                "version": 2022021100,
+                "enabled": true,
+                "standard": false
+            },
+            "mbsstatistics": {
+                "version": 2017020300,
+                "enabled": true,
+                "standard": false
+            },
+            "mbsteachshare": {
+                "version": 2026072701,
+                "enabled": true,
+                "standard": false
+            },
+            "mbsteachshareaction": {
+                "version": 2022121400,
+                "enabled": true,
+                "standard": false
+            },
+            "mentees": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "myoverview": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "myprofile": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "navigation": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "news_items": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "online_users": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "private_files": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "qr": {
+                "version": 2026070800,
+                "enabled": true,
+                "standard": false
+            },
+            "recent_activity": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "recentlyaccessedcourses": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "recentlyaccesseditems": {
+                "version": 2026042001,
+                "enabled": true,
+                "standard": true
+            },
+            "rss_client": {
+                "version": 2026042000,
+                "enabled": false,
+                "standard": true
+            },
+            "search_forums": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "selfcompletion": {
+                "version": 2026042000,
+                "enabled": false,
+                "standard": true
+            },
+            "settings": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "site_main_menu": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "social_activities": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "starredcourses": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "stash": {
+                "version": 2026060800,
+                "enabled": true,
+                "standard": false
+            },
+            "tag_flickr": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "tag_youtube": {
+                "version": 2026042000,
+                "enabled": false,
+                "standard": true
+            },
+            "tags": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "timeline": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            }
+        },
+        "format": {
+            "learningmap": {
+                "version": 2025041700,
+                "enabled": true,
+                "standard": false
+            },
+            "mimo": {
+                "version": 2026090400,
+                "enabled": true,
+                "standard": false
+            },
+            "onetopic": {
+                "version": 2026102701,
+                "enabled": true,
+                "standard": false
+            },
+            "singleactivity": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "social": {
+                "version": 2026042000,
+                "enabled": false,
+                "standard": true
+            },
+            "tiles": {
+                "version": 2026012570,
+                "enabled": true,
+                "standard": false
+            },
+            "topcoll": {
+                "version": 2026041600,
+                "enabled": true,
+                "standard": false
+            },
+            "topics": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "weeks": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            }
+        },
+        "qtype": {
+            "aitext": {
+                "version": 2026072800,
+                "enabled": true,
+                "standard": false
+            },
+            "algebra": {
+                "version": 2026101000,
+                "enabled": true,
+                "standard": false
+            },
+            "calculated": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "calculatedmulti": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "calculatedsimple": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "ddimageortext": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "ddmarker": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "ddmatch": {
+                "version": 2026090300,
+                "enabled": true,
+                "standard": false
+            },
+            "ddwtos": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "description": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "essay": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "gapselect": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "geogebra": {
+                "version": 2026100100,
+                "enabled": true,
+                "standard": false
+            },
+            "match": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "missingtype": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "multianswer": {
+                "version": 2026042001,
+                "enabled": true,
+                "standard": true
+            },
+            "multichoice": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "numerical": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "ordering": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "randomsamatch": {
+                "version": 2026042000,
+                "enabled": false,
+                "standard": true
+            },
+            "shortanswer": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "truefalse": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "wordselect": {
+                "version": 2026101500,
+                "enabled": true,
+                "standard": false
+            }
+        },
+        "assignsubmission": {
+            "comments": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "file": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "mbsaudio": {
+                "version": 2024100700,
+                "enabled": true,
+                "standard": false
+            },
+            "onlinetext": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            }
+        },
+        "assignfeedback": {
+            "aif": {
+                "version": 2026110201,
+                "enabled": true,
+                "standard": false
+            },
+            "comments": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "editpdf": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "file": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "offline": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            }
+        },
+        "availability": {
+            "completion": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "date": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "grade": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "group": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "grouping": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "password": {
+                "version": 2026042002,
+                "enabled": true,
+                "standard": false
+            },
+            "profile": {
+                "version": 2026042000,
+                "enabled": true,
+                "standard": true
+            },
+            "role": {
+                "version": 2026042003,
+                "enabled": true,
+                "standard": false
+            },
+            "stash": {
+                "version": 2026102100,
+                "enabled": true,
+                "standard": false
+            },
+            "time": {
+                "version": 2025101101,
+                "enabled": true,
+                "standard": false
+            },
+            "user": {
+                "version": 2026110401,
+                "enabled": true,
+                "standard": false
+            },
+            "weekday": {
+                "version": 2025101101,
+                "enabled": true,
+                "standard": false
+            }
+        }
+    }
+}
