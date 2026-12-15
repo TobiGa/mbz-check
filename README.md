@@ -54,14 +54,3 @@ Exit-Code: 0 = keine Fehler, 1 = Fehler gefunden, 2 = Datei nicht lesbar.
 | Badges (BDG) | Badges verweisen auf vorhandene Aktivitäten; Hinweis zum Aktivieren nach dem Wiederherstellen |
 
 Alle Regeln mit Lösung stehen in [prompt_kurz.md](prompt_kurz.md).
-
-## Wichtig
-
-- Die Prüfung findet bekannte Fehler, garantiert aber keinen fehlerfreien Kurs. Den wiederhergestellten Kurs bitte
-  einmal aus Sicht einer Schülerin oder eines Schülers ansehen.
-- Keine personenbezogenen Daten in KI-Chats hochladen: Kurssicherungen immer ohne Nutzerdaten erstellen.
-
-## Für Entwicklerinnen und Entwickler
-
-- Tests: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/pytest`
-- Regeln: `mbzcheck/rules.py`; Konzept: `docs/specs/`; Umsetzungspläne: `docs/plans/`.
