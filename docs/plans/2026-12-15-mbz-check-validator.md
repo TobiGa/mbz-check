@@ -106,6 +106,7 @@ pytest>=8
 ```
 
 Run: `cd ~/mbz-check && python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt && .venv/bin/pytest --version`
+(Without `python3-venv`: `uv venv .venv && uv pip install -p .venv -r requirements-dev.txt`.)
 Expected: `pytest 8.x.x`
 
 - [ ] **Step 2: Test builder and test whitelist**
@@ -2680,7 +2681,7 @@ define('CLI_SCRIPT', true);
 require('/var/www/html/config.php');
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->libdir . '/badgeslib.php');
-require_once($CFG->dirroot . '/backup/backup.class.php');
+require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
 
 [$options] = cli_get_params(['output' => '', 'help' => false], ['h' => 'help']);
 if ($options['help'] || $options['output'] === '') {
@@ -2752,8 +2753,10 @@ python3 validate_mbz.py "/home/tobi/.vscode-server/data/agentSessionData/90078ae
 python3 validate_mbz.py "/home/tobi/.vscode-server/data/agentSessionData/90078ae3-67cb-4603-ae73-4645a968b7bb/attachments/1b2b304d-45ad-4f0c-8723-d99ba3743b80/Sicherung-moodle2-course-2785853-2026-EAT311-EAT211-3Space2-V2.0-20261204-1816-nu.mbz"; echo "exit=$?"
 ```
 Expected:
-- Mathe: 11 × QB-01 and 11 × QB-02 – 10 numerical gaps in questions 70003–70005, 70039–70041, 70052–70054 (Cloze parents 70002, 70038, 70051); gap 70005 has two answers (`-7:0`, `1:0`). `exit=1`.
+- Mathe: 10 × QB-01 and 10 × QB-02 – 9 numerical gaps with 10 answers in questions 70003–70005, 70039–70041, 70052–70054 (Cloze parents 70002, 70038, 70051); gap 70005 has two answers (`-7:0`, `1:0`). `exit=1`.
 - EAT: 2 × BDG-01 (modules `104513285`, `104513327`), 1 × BDG-03, `exit=1`.
+
+> Implementation note: the first run also reported STR-05 for a hidden page missing from its section's `sequence`. Restore ignores `sequence` (it appends modules in `moodle_backup.xml` order), so the sequence comparison was removed from STR-05 and its test inverted. The remaining 2 × ASG-03 (hidden grades of archived assignments) and 4 × AVL-05 (expired reminder labels) are correct warnings.
 
 Every other finding must be investigated: either a real problem in the file (note it for the user) or a false positive. For each false positive add a failing test to the matching `tests/test_*.py` reproducing the XML pattern with the builder, fix the check, and rerun `.venv/bin/pytest -q` until green.
 
