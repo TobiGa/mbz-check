@@ -31,7 +31,7 @@ _RULES = [
          "– und jeder Ordner einen Eintrag in moodle_backup.xml."),
     Rule("STR-05", "error", "Struktur", "IDs passen nicht zusammen.",
          "Die ID im Ordnernamen, in module.xml bzw. section.xml und in moodle_backup.xml muss gleich sein. "
-         "Die Liste <sequence> eines Abschnitts muss genau seine Aktivitäten enthalten."),
+         "Die Reihenfolge im Kurs ergibt sich aus der Liste in moodle_backup.xml."),
     Rule("STR-06", "error", "Struktur", "Dateiverweise sind unvollständig.",
          "Jede Datei in files.xml braucht ihren Inhalt unter files/<erste zwei Zeichen>/<contenthash>, "
          "und jede in inforef.xml genannte Datei-ID muss in files.xml stehen."),

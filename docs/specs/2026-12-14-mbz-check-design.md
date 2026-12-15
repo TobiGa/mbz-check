@@ -86,7 +86,7 @@ E = error (breaks something), W = warning (works, but often not intended).
 | STR-02 | E | All XML files are well-formed UTF-8. |
 | STR-03 | E | `moodle_backup.xml`: `format=moodle2`, `type=course`. |
 | STR-04 | E | Contents list in `moodle_backup.xml` and folders match in both directions; each activity folder has `module.xml`, `<modname>.xml`, `grades.xml`, `inforef.xml`, `roles.xml`; each section folder has `section.xml`. |
-| STR-05 | E | IDs consistent: `moduleid`/`sectionid` in `module.xml` match folder name and contents list; each section's `sequence` lists exactly the modules of that section. |
+| STR-05 | E | IDs consistent: `moduleid`/`sectionid`/`modulename` in `module.xml` and the `id` in `section.xml` match folder name and contents list. A section's `sequence` is not checked: restore starts every section with an empty sequence and appends the modules in the order of `moodle_backup.xml` (`restore_module_structure_step`). |
 | STR-06 | E | `files.xml`, `files/<xx>/<contenthash>` and `inforef.xml` file references are consistent. |
 | STR-07 | W | Backup contains users or user data (a new course should not). |
 | STR-08 | W | `backup_version` > `2026042000` (newer than production; restore only warns). |

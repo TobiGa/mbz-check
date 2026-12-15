@@ -65,9 +65,7 @@ def ids_consistent(ctx: Context) -> Iterator[Finding]:
     b = ctx.backup
     activities = b.activities()
     section_ids = {s.sectionid for s in b.sections()}
-    by_section: dict[str, set[str]] = {}
     for act in activities:
-        by_section.setdefault(act.sectionid, set()).add(act.moduleid)
         expected_dir = f"activities/{act.modulename}_{act.moduleid}"
         if act.directory != expected_dir:
             yield Finding("STR-05", act.directory, f"Ordnername passt nicht zur ID – erwartet „{expected_dir}“.")
@@ -86,16 +84,9 @@ def ids_consistent(ctx: Context) -> Iterator[Finding]:
         root = b.xml(f"{section.directory}/section.xml")
         if root is None:
             continue
+        # The section's <sequence> is not compared: restore rebuilds it from the order in moodle_backup.xml.
         if root.get("id") != section.sectionid:
             yield Finding("STR-05", section.directory, f"section.xml hat id={root.get('id')}.")
-        sequence = {s for s in (text(root, "sequence") or "").split(",") if s}
-        expected = by_section.get(section.sectionid, set())
-        if sequence - expected:
-            yield Finding("STR-05", section.directory,
-                          "sequence enthält fremde Aktivitäten: " + ", ".join(sorted(sequence - expected)) + ".")
-        if expected - sequence:
-            yield Finding("STR-05", section.directory,
-                          "Aktivitäten fehlen in sequence: " + ", ".join(sorted(expected - sequence)) + ".")
 
 
 @check("STR-06")

@@ -28,9 +28,10 @@ def test_str04_folder_not_listed(course, rules_of):
     assert rules_of(files) == {"STR-04"}
 
 
-def test_str05_sequence_incomplete(course, rules_of):
+def test_section_sequence_is_ignored(course, rules_of):
+    """Restore rebuilds sequence from moodle_backup.xml (restore_module_structure_step), as in the EAT course."""
     course.sequences[100] = "200,300"
-    assert rules_of(course) == {"STR-05"}
+    assert rules_of(course) == set()
 
 
 def test_str05_module_id_differs(course, rules_of):
