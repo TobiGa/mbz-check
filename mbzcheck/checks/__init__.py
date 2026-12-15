@@ -2,3 +2,4 @@
 
 from . import structure  # noqa: F401
 from . import assign  # noqa: F401
+from . import questions  # noqa: F401
