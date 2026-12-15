@@ -32,6 +32,7 @@
 - `restore_dbops::create_new_course()` needs an existing category: use `core_course_category::get_default()->id` (category 1 does not exist on dev_502).
 - `backup_controller` needs `backup/util/includes/backup_includes.php`; `tgz_extractor` treats `.ARCHIVE_INDEX` as optional.
 - CLI output contains redis-lock debug lines in this environment; this is expected noise.
+- Implementation note: the hvp generator inserts a fake library `H5P.TestLibrary1` per run; hvp restore maps libraries by name and version, so the template would lose its content type on mebis. `build_template.php` therefore uses the newest installed `H5P.Blanks` (1.7 on dev_502) with a German gap-fill item; the 5 fake library rows from the planning runs were deleted from dev_502.
 
 ## File structure
 
@@ -459,7 +460,7 @@ Run: `chmod +x moodle/refresh.sh`
 Prerequisite: dev_502 is running (`bin/moodle-docker-compose ps --services --filter status=running` in `~/docker_mbsmoodle_dev_502` lists `webserver`); otherwise ask the user.
 
 Run: `moodle/refresh.sh ~/docker_mbsmoodle_dev_502`
-Expected (between redis-lock and backup-controller debug lines): `Wrote /tmp/whitelist.json: Moodle 5.2.6 …`, `Wrote /tmp/template.mbz.`, six `OK` lines from the restore check, `All restore checks passed.`, final German line. Exit code 0.
+Expected (between redis-lock and backup-controller debug lines): `Wrote /tmp/whitelist.json: Moodle 5.2.6 …`, `Wrote /tmp/template.mbz.`, five `OK` lines from the restore check, `All restore checks passed.`, final German line. Exit code 0.
 
 Then check no test course is left over:
 Run (in `~/docker_mbsmoodle_dev_502`): `bin/moodle-docker-compose exec -T webserver php -r 'define("CLI_SCRIPT",1); require "/var/www/html/config.php"; echo json_encode($DB->get_records_select_menu("course", $DB->sql_like("shortname", ":s"), ["s" => "mbzcheck-%"], "", "id, shortname")), "\n";'`

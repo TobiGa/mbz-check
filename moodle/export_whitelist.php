@@ -20,7 +20,7 @@
  * Plugin versions come from this site. With --preset, the enabled state of each plugin and the badge and
  * competency settings are taken from an admin preset export of production (tool_easyconfig config.xml).
  *
- * Usage (inside the webserver container):
+ * Usage: see moodle/refresh.sh, or inside the webserver container:
  *   php export_whitelist.php --output=/tmp/whitelist.json [--preset=/var/www/html/mbsconfig/tool_easyconfig/config/config.xml]
  *
  * @copyright  2026 ISB Bayern
