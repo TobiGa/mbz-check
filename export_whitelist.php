@@ -17,7 +17,11 @@
 /**
  * Exports the plugins installed on this Moodle site as whitelist.json for mbz-check.
  *
- * Usage (inside the webserver container): php export_whitelist.php --output=/tmp/whitelist.json
+ * Plugin versions come from this site. With --preset, the enabled state of each plugin and the badge and
+ * competency settings are taken from an admin preset export of production (tool_easyconfig config.xml).
+ *
+ * Usage (inside the webserver container):
+ *   php export_whitelist.php --output=/tmp/whitelist.json [--preset=/var/www/html/mbsconfig/tool_easyconfig/config/config.xml]
  *
  * @copyright  2026 ISB Bayern
  * @author     Tobias Garske
@@ -31,10 +35,18 @@ require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->libdir . '/badgeslib.php');
 require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
 
-[$options] = cli_get_params(['output' => '', 'help' => false], ['h' => 'help']);
+[$options] = cli_get_params(['output' => '', 'preset' => '', 'help' => false], ['h' => 'help']);
 if ($options['help'] || $options['output'] === '') {
-    cli_writeln('Usage: php export_whitelist.php --output=/path/to/whitelist.json');
+    cli_writeln('Usage: php export_whitelist.php --output=/path/to/whitelist.json [--preset=/path/to/config.xml]');
     exit($options['help'] ? 0 : 1);
+}
+
+$preset = null;
+if ($options['preset'] !== '') {
+    $preset = simplexml_load_file($options['preset']);
+    if ($preset === false || !isset($preset->PLUGINS)) {
+        cli_error("{$options['preset']} is not an admin preset with a PLUGINS section.");
+    }
 }
 
 $types = ['mod', 'block', 'format', 'qtype', 'assignsubmission', 'assignfeedback', 'availability'];
@@ -50,6 +62,23 @@ foreach ($types as $type) {
         ];
     }
     ksort($plugins[$type]);
+    if ($preset === null) {
+        continue;
+    }
+    $presetstates = $preset->PLUGINS->{strtoupper($type)};
+    foreach ($plugins[$type] as $name => $plugin) {
+        $state = $presetstates->{strtoupper($name)};
+        if (count($state) === 0) {
+            cli_problem("{$type}_{$name} is missing in the preset, keeping the local state.");
+            continue;
+        }
+        $plugins[$type][$name]['enabled'] = (string) $state === '1';
+    }
+    foreach ($presetstates->children() as $name => $state) {
+        if (!isset($plugins[$type][strtolower($name)])) {
+            cli_problem("{$type}_" . strtolower($name) . ' is enabled in the preset but not installed here.');
+        }
+    }
 }
 
 // Same list as badge::get_accepted_criteria() for BADGE_TYPE_COURSE.
@@ -60,7 +89,14 @@ $criteria = [
     BADGE_CRITERIA_TYPE_COURSE,
     BADGE_CRITERIA_TYPE_BADGE,
 ];
-if (\core_competency\api::is_enabled()) {
+$coursebadges = !empty($CFG->enablebadges) && !empty($CFG->badges_allowcoursebadges);
+$competencies = \core_competency\api::is_enabled();
+if ($preset !== null) {
+    $coursebadges = (string) $preset->ADMIN_SETTINGS->NONE->SETTINGS->ENABLEBADGES === '1'
+        && (string) $preset->ADMIN_SETTINGS->NONE->SETTINGS->BADGES_ALLOWCOURSEBADGES === '1';
+    $competencies = (string) $preset->ADMIN_SETTINGS->CORE_COMPETENCY->SETTINGS->ENABLED === '1';
+}
+if ($competencies) {
     $criteria[] = BADGE_CRITERIA_TYPE_COMPETENCY;
 }
 
@@ -68,7 +104,8 @@ $whitelist = [
     'generated' => \core\di::get(\core\clock::class)->now()->format(DATE_ATOM),
     'release' => $CFG->release,
     'backup_version' => (int) backup::VERSION,
-    'course_badges_enabled' => !empty($CFG->enablebadges) && !empty($CFG->badges_allowcoursebadges),
+    'enabled_source' => $preset === null ? 'this site' : "{$preset->NAME} ({$preset->SITE_URL}, {$preset->MOODLE_RELEASE})",
+    'course_badges_enabled' => $coursebadges,
     'course_badge_criteria' => $criteria,
     'plugins' => $plugins,
 ];

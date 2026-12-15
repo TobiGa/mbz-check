@@ -25,6 +25,7 @@ restore integration test.
 
 - Target platform: Moodle **5.2.6** (`master_502` = `develop_502` in `~/docker_mbsmoodle_dev_502`), backup `VERSION` = `2026042000`, `RELEASE` = `5.2`.
 - Whitelist always from the 5.2 environment, never from 5.3.
+- Enabled states, badge and competency settings from the production admin preset `mbsconfig/tool_easyconfig/config/config.xml` (`--preset`); dev differs (e.g. `mod_h5pactivity` is disabled on production only).
 - Validator: Python standard library only (must run in the claude.ai sandbox).
 - All teacher-facing text (rule titles, fix hints, report) in German; rule IDs stay visible.
 - Exit codes: `0` no errors (warnings allowed), `1` errors found, `2` archive unreadable.
@@ -2733,7 +2734,7 @@ cli_writeln("Wrote {$options['output']}: Moodle {$CFG->release}, " . count($plug
 Run (each line separately, from `~/docker_mbsmoodle_dev_502`):
 ```bash
 bin/moodle-docker-compose cp ~/mbz-check/export_whitelist.php webserver:/tmp/export_whitelist.php
-bin/moodle-docker-compose exec webserver php /tmp/export_whitelist.php --output=/tmp/whitelist.json
+bin/moodle-docker-compose exec webserver php /tmp/export_whitelist.php --output=/tmp/whitelist.json --preset=/var/www/html/mbsconfig/tool_easyconfig/config/config.xml
 bin/moodle-docker-compose cp webserver:/tmp/whitelist.json ~/mbz-check/whitelist.json
 bin/moodle-docker-compose exec webserver rm /tmp/export_whitelist.php /tmp/whitelist.json
 ```

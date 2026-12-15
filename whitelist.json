@@ -1,7 +1,8 @@
 {
-    "generated": "2026-12-15T10:51:41+01:00",
+    "generated": "2026-12-15T10:56:31+01:00",
     "release": "5.2.6 (Build: 20261207)",
     "backup_version": 2026042000,
+    "enabled_source": "5.2_LP_4.0 - 01.12.26 (https://lernplattform.bycs.de, 5.2.5 (Build: 20261112))",
     "course_badges_enabled": true,
     "course_badge_criteria": [
         0,
@@ -84,7 +85,7 @@
             },
             "h5pactivity": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "hvp": {
@@ -216,7 +217,7 @@
         "block": {
             "accessreview": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "activity_results": {
@@ -251,17 +252,17 @@
             },
             "blog_menu": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "blog_recent": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "blog_tags": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "calendar_month": {
@@ -291,12 +292,12 @@
             },
             "course_list": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "course_summary": {
                 "version": 2026042000,
-                "enabled": false,
+                "enabled": true,
                 "standard": true
             },
             "feedback": {
@@ -336,7 +337,7 @@
             },
             "lp": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "massaction": {
@@ -391,7 +392,7 @@
             },
             "mentees": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "myoverview": {
@@ -401,7 +402,7 @@
             },
             "myprofile": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "navigation": {
@@ -416,7 +417,7 @@
             },
             "online_users": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "private_files": {
@@ -431,22 +432,22 @@
             },
             "recent_activity": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "recentlyaccessedcourses": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "recentlyaccesseditems": {
                 "version": 2026042001,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "rss_client": {
                 "version": 2026042000,
-                "enabled": false,
+                "enabled": true,
                 "standard": true
             },
             "search_forums": {
@@ -456,7 +457,7 @@
             },
             "selfcompletion": {
                 "version": 2026042000,
-                "enabled": false,
+                "enabled": true,
                 "standard": true
             },
             "settings": {
@@ -486,7 +487,7 @@
             },
             "tag_flickr": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "tag_youtube": {
@@ -496,7 +497,7 @@
             },
             "tags": {
                 "version": 2026042000,
-                "enabled": true,
+                "enabled": false,
                 "standard": true
             },
             "timeline": {
