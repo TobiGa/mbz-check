@@ -64,6 +64,4 @@ Alle Regeln mit Lösung stehen in [prompt_kurz.md](prompt_kurz.md).
 ## Für Entwicklerinnen und Entwickler
 
 - Tests: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/pytest`
-- Plugin-Liste und Vorlage aus einer Moodle-5.2-Umgebung (docker_mbsmoodle_dev) neu erzeugen:
-  `moodle/refresh.sh ~/docker_mbsmoodle_dev_502`, danach `python3 build.py` und die Tests.
 - Regeln: `mbzcheck/rules.py`; Konzept: `docs/specs/`; Umsetzungspläne: `docs/plans/`.
